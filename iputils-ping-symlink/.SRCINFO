@@ -1,0 +1,10 @@
+pkgbase = iputils-ping-symlink
+	pkgdesc = Symlink ping4 and ping6 to ping, to ensure compatibility
+	pkgver = 1
+	pkgrel = 1
+	arch = any
+	depends = iputils
+	provides = ping4
+	provides = ping6
+
+pkgname = iputils-ping-symlink

@@ -1,0 +1,18 @@
+# Maintainer: Azure Zeng
+
+pkgname=iputils-ping-symlink
+pkgver=1
+pkgrel=1
+pkgdesc='Symlink ping4 and ping6 to ping, to ensure compatibility'
+arch=('any')
+depends=('iputils')
+provides=('ping4' 'ping6')
+
+package() {
+  install -dm755 "$pkgdir/usr/bin/"
+  cd "$pkgdir/usr/bin/"
+
+  for _link in ping4 ping6; do
+    ln -s ping $_link
+  done
+}
